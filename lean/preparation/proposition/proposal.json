@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a,b,a',b'$ be positive integers, with $a\\le b$ and $a'\\le b'$.",
+      "id": "positive-ordered-dimensions",
+      "lean_fragment": "∀ a b c d : ℕ, 0 < a → a ≤ b → 0 < c → c ≤ d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix the bridge bond dimension $w=3$.",
+      "id": "bridge-width",
+      "lean_fragment": "∑ r : Fin 3, Matrix.kronecker (M r) (N r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a^2+b^2\\le 3ab,\\qquad (a')^2+(b')^2\\le 3a'b'.$$",
+      "id": "cone-membership",
+      "lean_fragment": "a * a + b * b ≤ 3 * a * b → c * c + d * d ≤ 3 * c * d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where the maximum ranges over all triples of complex matrices $M_i\\in\\mathbb C^{a\\times b}$ and $N_i\\in\\mathbb C^{b'\\times a'}$, and $\\otimes$ in this formula denotes the matrix Kronecker product.",
+      "id": "complex-kronecker-slices",
+      "lean_fragment": "    (M : Fin 3 → Matrix (Fin a) (Fin b) K)\n    (N : Fin 3 → Matrix (Fin d) (Fin c) K) :\n    Matrix (Fin a × Fin d) (Fin b × Fin c) K :=\n  ∑ r : Fin 3, Matrix.kronecker (M r) (N r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\operatorname{QMaxFlow}=\\max_{M_i,N_i}\\operatorname{rank}_{\\mathbb C}\\left(\\sum_{i=1}^3 M_i\\otimes N_i\\right),$$",
+      "id": "maximum-attainable-rank",
+      "lean_fragment": "noncomputable def BridgeGraphWidthThree.QMaxFlow (a b c d : ℕ) : ℕ :=\n  sSup (BridgeGraphWidthThree.attainable a b c d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\operatorname{QMinCut}=\\min\\{3aa',ab',a'b\\}.$$",
+      "id": "three-cut-capacities",
+      "lean_fragment": "def BridgeGraphWidthThree.QMinCut (a b c d : ℕ) : ℕ :=\n  min (3 * a * c) (min (a * d) (b * c))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\operatorname{QMaxFlow}=\\operatorname{QMinCut}=\\min\\{ab',a'b\\}.$$",
+      "id": "max-flow-equals-cut",
+      "lean_fragment": "BridgeGraphWidthThree.QMaxFlow a b c d = BridgeGraphWidthThree.QMinCut a b c d ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\operatorname{QMaxFlow}=\\operatorname{QMinCut}=\\min\\{ab',a'b\\}.$$",
+      "id": "cut-equals-outer-minimum",
+      "lean_fragment": "BridgeGraphWidthThree.QMinCut a b c d = min (a * d) (b * c)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-090a1093c577cee5b6efde7d95a11bfe53385258",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target uses two independently varying triples of complex matrices. It expresses the paper’s region memberships as equivalent quadratic inequalities for positive ordered dimensions and preserves both equalities.",
+      "credit": "Fulvio Gesmundo, Vladimir Lysikov and Vincent Steffan state Conjecture 3.15, give partial cases in Theorem 1.1 and establish the general-width reduction in Proposition 3.18. TrureTuring’s pinned QuantumMaxFlowMinCut.result proves the complete width-three statement.",
+      "motivation": "The quantum max-flow measures the greatest Schmidt rank across the bridge bipartition. The cone cases left open by Theorem 1.1 ask whether the smaller terminal cut gives that rank throughout the width-three domain.",
+      "statement": "For such dimensions, define the quantum max-flow of the bridge graph by\n$$\\operatorname{QMaxFlow}=\\max_{M_i,N_i}\\operatorname{rank}_{\\mathbb C}\\left(\\sum_{i=1}^3 M_i\\otimes N_i\\right),$$\nwhere the maximum ranges over all triples of complex matrices $M_i\\in\\mathbb C^{a\\times b}$ and $N_i\\in\\mathbb C^{b'\\times a'}$, and $\\otimes$ in this formula denotes the matrix Kronecker product. The quantum min-cut is\n$$\\operatorname{QMinCut}=\\min\\{3aa',ab',a'b\\}.$$\nProve that for every choice of dimensions satisfying the stated assumptions,\n$$\\operatorname{QMaxFlow}=\\operatorname{QMinCut}=\\min\\{ab',a'b\\}.$$\nThe width-three conjecture is equivalent to the general-width Conjectures 1.4 and 3.14 by Proposition 3.18 of the paper.",
+      "title": "Gesmundo–Lysikov–Steffan Conjecture 3.15 on quantum max-flow and min-cut in the width-three bridge graph"
+    },
+    "zh": {
+      "contribution": "冻结目标在复数上用两个独立的三元矩阵族定义流矩阵。两对维数皆为正整数有序对时，等价的二次不等式表达原文的区域条件。目标保留猜想中的两条等式。",
+      "credit": "Fulvio Gesmundo、Vladimir Lysikov 与 Vincent Steffan 在猜想 3.15 提出宽度三命题，在定理 1.1 给出部分情形，并在命题 3.18 给出一般宽度的归约。固定提交中的 TrureTuring 声明 QuantumMaxFlowMinCut.result 证明完整的宽度三命题。",
+      "motivation": "量子最大流刻画桥图张量网络在指定二分割上可以达到的最大 Schmidt 秩。定理 1.1 留下的锥内情形询问较小的终端割容量能否在整个宽度三定义域上达到。",
+      "statement": "对满足上述条件的维数，定义桥图的量子最大流为\n$$\\operatorname{QMaxFlow}=\\max_{M_i,N_i}\\operatorname{rank}_{\\mathbb C}\\left(\\sum_{i=1}^3 M_i\\otimes N_i\\right),$$\n其中最大值遍历任意三组复矩阵 $M_i\\in\\mathbb C^{a\\times b}$ 与 $N_i\\in\\mathbb C^{b'\\times a'}$，公式中的 $\\otimes$ 表示矩阵的 Kronecker 积。量子最小割为\n$$\\operatorname{QMinCut}=\\min\\{3aa',ab',a'b\\}.$$\n证明对满足上述假设的每组维数都有\n$$\\operatorname{QMaxFlow}=\\operatorname{QMinCut}=\\min\\{ab',a'b\\}.$$\n由论文命题 3.18，宽度三猜想等价于一般宽度的猜想 1.4 和 3.14。",
+      "title": "Gesmundo–Lysikov–Steffan 猜想 3.15：宽度三桥图的量子最大流与最小割"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-215239-C6D4-GLSBridgeGraphWidthThreeMaxFlow",
+  "review_scope": {
+    "boundary_cases": "The weak inequalities include the diagonal of either pair and the transition at slope 2. The upper ratio is weakly bounded by an irrational number, so a positive integer pair cannot attain that endpoint.",
+    "correspondence": {
+      "conclusion": "The paper writes QMinCut = QMaxFlow = min(a′b, ab′). Lean conjoins QMaxFlow = QMinCut and QMinCut = min(a*d, b*c), with the same content by symmetry and transitivity.",
+      "correspondence": "The variables c and d stand for a′ and b′. Fin 3 labels the three pairs of slices. Under the renaming the cone conditions, complex ranks and three cut capacities have the same meaning.",
+      "definitions": "Lemma 2.3 gives three complex Kronecker products at width three. The resulting matrix has ab′ rows and ba′ columns. Its transpose gives the source map direction after identifying the product bases and preserves rank. The natural-rank supremum is attained. Proposition 2.4 gives the minimum of the three cut capacities.",
+      "hypotheses": "The four dimensions are positive integers. Lean assumes positivity of a and c and the order of each pair, which gives the other two positivities. The union of the width-three regions has slopes in [1,(3+√5)/2], equivalent to the two quadratic inequalities on this domain.",
+      "reviewer": "site-review-743ICP-1O2zixtcZ5y27II0wDohP-8iYb96dUBelozo",
+      "scope": "The target covers the full width-three Conjecture 3.15. Proposition 3.18 supplies the paper’s implication to the general-width conjecture for w ≥ 3, with the converse by specializing w to three. The periodic matrix product state problem is independently posed in §1.3(2), p. 7.",
+      "source_statement": "Conjecture 3.15 in §3.4 of arXiv:2212.09794v2, printed and PDF page 19, gives two equalities whenever both ordered pairs of dimensions are in the width-three union of regions."
+    },
+    "dependencies": "Sections 1.1 and 2.2 supply the domain, Lemmas 2.2 and 2.3 the contraction, Proposition 2.4 the cut and Proposition 3.18 the general-width implication. The pinned QMaxFlow_attained and rank_le_QMaxFlow certify the maximum. The fixed TrureTuring result proves the frozen width-three conjunction.",
+    "domains": "The outer dimensions are natural numbers, with positivity of b and d obtained from positivity of a and c and the separate orderings. The target rank uses two independent length-three arrays over ℂ.",
+    "nonvacuity": "All four dimensions equal to one satisfy the hypotheses. The pairs (1,2) and (2,5) also meet both inequalities and have distinct ratios, exhibiting a mixed admissible quadruple.",
+    "preparer": "site-publication-090a1093c577cee5b6efde7d95a11bfe53385258",
+    "reviewer": "site-review-743ICP-1O2zixtcZ5y27II0wDohP-8iYb96dUBelozo",
+    "source_sha256": "92ba16580f1e33d57951b90733f3f61a35427b046921a6325a5d381fda8b8e7c",
+    "target_digest": "96770691969a30953a64f39352aa6910eaba75ece0d6d160579e86c60ae297b6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Fulvio Gesmundo",
+      "Vladimir Lysikov",
+      "Vincent Steffan"
+    ],
+    "locator": "§3.4, Conjecture 3.15, printed and PDF p. 19. This is the width-three formulation of Conjecture 1.4 (p. 6) and Conjecture 3.14 (p. 19), with equivalence established by Proposition 3.18 (p. 20).",
+    "path": "README.md",
+    "prior_credit": "Gesmundo, Lysikov and Steffan give partial results in Theorem 1.1 and establish the width-three reduction in Proposition 3.18. TrureTuring proves the entire width-three conjecture in D5.S3.Quantum.TensorNetworks.BridgeGraph.QuantumMaxFlowMinCut.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5. The general-width implication is established in the source paper. The Lean target and cited theorem formalize Conjecture 3.15.",
+    "revision": "090a1093c577cee5b6efde7d95a11bfe53385258",
+    "sha256": "92ba16580f1e33d57951b90733f3f61a35427b046921a6325a5d381fda8b8e7c"
+  },
+  "source_digest": "92ba16580f1e33d57951b90733f3f61a35427b046921a6325a5d381fda8b8e7c",
+  "sources": {
+    "README.md": {
+      "sha256": "92ba16580f1e33d57951b90733f3f61a35427b046921a6325a5d381fda8b8e7c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The width-three bridge contraction in the matrix coordinates of Lemma 2.3. -/\ndef BridgeGraphWidthThree.flow {K : Type*} [CommSemiring K] {a b c d : ℕ}\n    (M : Fin 3 → Matrix (Fin a) (Fin b) K)\n    (N : Fin 3 → Matrix (Fin d) (Fin c) K) :\n    Matrix (Fin a × Fin d) (Fin b × Fin c) K :=\n  ∑ r : Fin 3, Matrix.kronecker (M r) (N r)\n\ndef BridgeGraphWidthThree.attainable (a b c d : ℕ) : Set ℕ :=\n  {r | ∃ (M : Fin 3 → Matrix (Fin a) (Fin b) ℂ)\n          (N : Fin 3 → Matrix (Fin d) (Fin c) ℂ), (BridgeGraphWidthThree.flow M N).rank = r}\n\nnoncomputable def BridgeGraphWidthThree.QMaxFlow (a b c d : ℕ) : ℕ :=\n  sSup (BridgeGraphWidthThree.attainable a b c d)\n\ndef BridgeGraphWidthThree.QMinCut (a b c d : ℕ) : ℕ :=\n  min (3 * a * c) (min (a * d) (b * c))\n\n/-- Gesmundo–Lysikov–Steffan, Conjecture 3.15. The source's a', b' are c, d. -/\ndef wishpool_target_prop : Prop :=\n  ∀ a b c d : ℕ, 0 < a → a ≤ b → 0 < c → c ≤ d →\n    a * a + b * b ≤ 3 * a * b → c * c + d * d ≤ 3 * c * d →\n    BridgeGraphWidthThree.QMaxFlow a b c d = BridgeGraphWidthThree.QMinCut a b c d ∧\n      BridgeGraphWidthThree.QMinCut a b c d = min (a * d) (b * c)\n",
+    "state": "preparing",
+    "target_digest": "96770691969a30953a64f39352aa6910eaba75ece0d6d160579e86c60ae297b6"
+  },
+  "target_id": "proposition"
+}
