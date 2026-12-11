@@ -24,6 +24,30 @@
           "value": "该猜想精确刻画两对键维数均在锥形区域时，桥图二分割上可达到的最大 Schmidt 秩。由命题 3.18，解决宽度三情形也就解决了文献中的一般宽度猜想。"
         }
       },
+      "review": {
+        "boundary_cases": "The weak inequalities include the diagonal of either pair and the transition at slope 2. The upper ratio is weakly bounded by an irrational number, so a positive integer pair cannot attain that endpoint.",
+        "correspondence": {
+          "conclusion": "The paper writes QMinCut = QMaxFlow = min(a′b, ab′). Lean conjoins QMaxFlow = QMinCut and QMinCut = min(a*d, b*c), with the same content by symmetry and transitivity.",
+          "correspondence": "The variables c and d stand for a′ and b′. Fin 3 labels the three pairs of slices. Under the renaming the cone conditions, complex ranks and three cut capacities have the same meaning.",
+          "definitions": "Lemma 2.3 gives three complex Kronecker products at width three. The resulting matrix has ab′ rows and ba′ columns. Its transpose gives the source map direction after identifying the product bases and preserves rank. The natural-rank supremum is attained. Proposition 2.4 gives the minimum of the three cut capacities.",
+          "hypotheses": "The four dimensions are positive integers. Lean assumes positivity of a and c and the order of each pair, which gives the other two positivities. The union of the width-three regions has slopes in [1,(3+√5)/2], equivalent to the two quadratic inequalities on this domain.",
+          "reviewer": "site-review-743ICP-1O2zixtcZ5y27II0wDohP-8iYb96dUBelozo",
+          "scope": "The target covers the full width-three Conjecture 3.15. Proposition 3.18 supplies the paper’s implication to the general-width conjecture for w ≥ 3, with the converse by specializing w to three. The periodic matrix product state problem is independently posed in §1.3(2), p. 7.",
+          "source_statement": "Conjecture 3.15 in §3.4 of arXiv:2212.09794v2, printed and PDF page 19, gives two equalities whenever both ordered pairs of dimensions are in the width-three union of regions."
+        },
+        "dependencies": "Sections 1.1 and 2.2 supply the domain, Lemmas 2.2 and 2.3 the contraction, Proposition 2.4 the cut and Proposition 3.18 the general-width implication. The pinned QMaxFlow_attained and rank_le_QMaxFlow certify the maximum. The fixed TrureTuring result proves the frozen width-three conjunction.",
+        "domains": "The outer dimensions are natural numbers, with positivity of b and d obtained from positivity of a and c and the separate orderings. The target rank uses two independent length-three arrays over ℂ.",
+        "evidence": {
+          "audit_sha256": "1cbfb5b0d9a06a2e75e5a41ddd8e932d868f3561818d6d1c35501eee2f0f5f70",
+          "owner_pull_request": 1,
+          "proposal_sha256": "92df6d6b7d2a8cb8cfb5536e03a1c4e8f362c19260d57dd6a019d8778855f9be"
+        },
+        "nonvacuity": "All four dimensions equal to one satisfy the hypotheses. The pairs (1,2) and (2,5) also meet both inequalities and have distinct ratios, exhibiting a mixed admissible quadruple.",
+        "preparer": "site-publication-090a1093c577cee5b6efde7d95a11bfe53385258",
+        "reviewer": "site-review-743ICP-1O2zixtcZ5y27II0wDohP-8iYb96dUBelozo",
+        "source_sha256": "92ba16580f1e33d57951b90733f3f61a35427b046921a6325a5d381fda8b8e7c",
+        "target_digest": "96770691969a30953a64f39352aa6910eaba75ece0d6d160579e86c60ae297b6"
+      },
       "source": {
         "authors": [
           "Fulvio Gesmundo",
@@ -36,7 +60,7 @@
         "revision": "090a1093c577cee5b6efde7d95a11bfe53385258",
         "sha256": "92ba16580f1e33d57951b90733f3f61a35427b046921a6325a5d381fda8b8e7c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "96770691969a30953a64f39352aa6910eaba75ece0d6d160579e86c60ae297b6"
     }
   }
